@@ -16,14 +16,6 @@ namespace ChaosFramework.Menu.OpenGl
 
     public class TextureProvider : Disposable
     {
-        class EmptyStreamSource : StreamSource
-        {
-            public bool alive => true;
-            public bool ContainsKey(string key) => false;
-            public SysCol.IEnumerable<string> EnumerateKeys() => Array<string>.empty;
-            public Stream OpenRead(string key) => throw new NotSupportedException();
-        }
-
         public readonly Graphics graphics;
         readonly TextureContainer @default;
         protected readonly TextureContainer @override;
