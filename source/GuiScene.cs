@@ -127,7 +127,7 @@ namespace ChaosFramework.Menu.OpenGl
                 activeControl.UpdateInteraction();
         }
 
-        /// <param name="rect">normalized device coordinantes</param>
+        /// <param name="rect">normalized device coordinates</param>
         /// <returns>gl pixel coordinates</returns>
         internal Bounds2i TransformToClipRect(Bounds2f rect)
         {
