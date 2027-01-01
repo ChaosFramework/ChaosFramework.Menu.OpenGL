@@ -127,6 +127,8 @@ namespace ChaosFramework.Menu.OpenGl
                 activeControl.UpdateInteraction();
         }
 
+        /// <param name="rect">normalized device coordinantes</param>
+        /// <returns>gl pixel coordinates</returns>
         internal Bounds2i TransformToClipRect(Bounds2f rect)
         {
             Vector2i pos = context.window.position;
@@ -135,11 +137,11 @@ namespace ChaosFramework.Menu.OpenGl
             float ratio = context.window.Ratio();
 
             return new(
-                (int)(0.5 * rect.low.x * w / ratio) + w / 2 + pos.x,
-                (int)(0.5 * rect.low.y * h) + h / 2 + pos.y,
-                (int)(0.5 * rect.high.x * w / ratio) + w / 2 + pos.x,
-                (int)(0.5 * rect.high.y * h) + h / 2 + pos.y
-                );
+                (int)(0.5 * rect.low.x * w / ratio) + w / 2,
+                (int)(0.5 * rect.low.y * h) + h / 2,
+                (int)(0.5 * rect.high.x * w / ratio) + w / 2,
+                (int)(0.5 * rect.high.y * h) + h / 2
+            );
         }
 
         public override void SetDrawCalls()
