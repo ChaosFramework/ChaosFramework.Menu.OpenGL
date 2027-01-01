@@ -70,7 +70,7 @@ namespace ChaosFramework.Menu.OpenGl
                 Bounds2i sceneRect = scene.TransformToClipRect(clipRect);
                 Bounds2i scissorRect = sceneRect.Intersect(scene.clipRects.last);
                 scene.clipRects.Add(scissorRect);
-                GL.Scissor(scissorRect.low.x, scissorRect.low.y, Max(0, scissorRect.width), Max(0, scissorRect.height));
+                GL.Scissor(Max(0, scissorRect.low.x), Max(0, scissorRect.low.y), Max(0, scissorRect.width), Max(0, scissorRect.height));
                 ThrowErrors();
             }
 
@@ -82,7 +82,7 @@ namespace ChaosFramework.Menu.OpenGl
             {
                 scene.clipRects.RemoveAt(scene.clipRects.length - 1);
                 Bounds2i a = scene.clipRects.last;
-                GL.Scissor(a.low.x, a.low.y, Max(0, a.width), Max(0, a.height));
+                GL.Scissor(Max(0, a.low.x), Max(0, a.low.y), Max(0, a.width), Max(0, a.height));
                 ThrowErrors();
             }
         }

@@ -42,8 +42,8 @@ namespace ChaosFramework.Menu.OpenGl
         const float DOUBLE_CLICK_TIME = 0.3f;
 
         public static readonly Bounds2i FULL_SCREEN_SCISSOR = new(
-            (int)(-(1L << 30)),      // Note:
-            (int)(-(1L << 30)),      //  NVidia cards don't like 32bit ints.
+            (int)(0),                // Note:
+            (int)(0),                //  NVidia cards don't like 32bit ints.
             (int)(+(1L << 30) - 1L), //  So here you've got a 31bit int.
             (int)(+(1L << 30) - 1L)  //  Because NVidia...
         );
