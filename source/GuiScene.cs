@@ -170,6 +170,9 @@ namespace ChaosFramework.Menu.OpenGl
                 ThrowErrors();
             }
 
+            if (!clipRects.empty)
+                throw new InvalidOperationException("Clip rect stack is not empty!");
+
             clipRects.Add(FULL_SCREEN_SCISSOR);
             GL.Viewport(0, 0, (int)this.context.window.width, (int)this.context.window.height);
         }
